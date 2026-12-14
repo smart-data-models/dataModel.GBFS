@@ -8,13 +8,13 @@ station_status:
           items:
             properties:
               is_installed:
-                description: 'Is the station currently on the street?'
+                description: Is the station currently on the street?
                 type: boolean
               is_renting:
-                description: 'Is the station currently renting vehicles?'
+                description: Is the station currently renting vehicles?
                 type: boolean
               is_returning:
-                description: 'Is the station accepting vehicle returns?'
+                description: Is the station accepting vehicle returns?
                 type: boolean
               last_reported:
                 description: The last time this station reported its status to the operator's backend in POSIX time.
@@ -70,10 +70,10 @@ station_status:
                       minimum: 0
                       type: number
                     is_disabled:
-                      description: 'Is the vehicle currently disabled (broken)? (added in v2.1-RC)'
+                      description: Is the vehicle currently disabled (broken)? (added in v2.1-RC)
                       type: boolean
                     is_reserved:
-                      description: 'Is the vehicle currently reserved for someone else? (added in v2.1-RC)'
+                      description: Is the vehicle currently reserved for someone else? (added in v2.1-RC)
                       type: boolean
                     vehicle_type_id:
                       description: The vehicle_type_id of this vehicle as described in vehicle_types.json (added in v2.1-RC).
@@ -128,7 +128,7 @@ station_status:
             type: Property
       description: Unique identifier of the entity
       x-ngsi:
-        type: Property
+        type: Relationship
     last_updated:
       description: Last time the data in the feed was updated in POSIX time.
       minimum: 1450155600
@@ -149,12 +149,12 @@ station_status:
       x-ngsi:
         type: Property
     version:
-      description: 'GBFS version number to which the feed conforms, according to the versioning framework (added in v1.1).'
+      description: GBFS version number to which the feed conforms, according to the versioning framework (added in v1.1).
       enum:
         - 2.1-RC2
-        - 2.1
-        - 2.2
-        - 3.0
+        - '2.1'
+        - '2.2'
+        - '3.0'
       type: string
       x-ngsi:
         type: Property
@@ -167,7 +167,7 @@ station_status:
     - version
   type: object
   x-derived-from: https://github.com/NABSA/gbfs/blob/v2.2/gbfs.md
-  x-disclaimer: 'Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2022 Contributors to Smart Data Models Program'
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
   x-license-url: https://github.com/smart-data-models/dataModel.GBFS/blob/master/station_status/LICENSE.md
   x-model-schema: https://smart-data-models.github.io/dataModel.GBFS/station_status/schema.json
   x-model-tags: GBFS

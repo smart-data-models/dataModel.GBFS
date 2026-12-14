@@ -1,52 +1,115 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    system_pricing_plans: 
-      $ref: "https://smart-data-models.github.io/dataModel.GBFS/system_pricing_plans/model.yaml#/system_pricing_plans"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.GBFS/system_pricing_plans/swagger.yaml
 info:
-  description:  |
-    Describes the pricing schemes of the system. According to the Standard GBFS 2.2
   title: system_pricing_plans
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - system_pricing_plans
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.GBFS/system_pricing_plans/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.GBFS/system_pricing_plans/examples/example-normalized.jsonld"
+  description: Describes the pricing schemes of the system. According to the Standard GBFS 2.2
+  version: 0.0.1
+externalDocs:
+  description: system_pricing_plans data model
+  url: https://github.com/smart-data-models/dataModel.GBFS/tree/master/system_pricing_plans
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getsystem_pricing_plansEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - system_pricing_plans
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/system_pricing_plans'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.GBFS/system_pricing_plans/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:system_pricing_plans:id:FNNO:60592292
+                    type: system_pricing_plans
+                    last_updated: 1609866247
+                    ttl: 0
+                    version: '3.0'
+                    data:
+                      plans:
+                      - plan_id: plan3
+                        name: Simple Rate
+                        currency: CAD
+                        price: 3
+                        is_taxable: true
+                        description: $3 unlock fee, $0.25 per kilometer and 0.50 per minute.
+                        per_km_pricing:
+                        - start: 0
+                          rate: 0.25
+                          interval: 1
+                        per_min_pricing:
+                        - start: 0
+                          rate: 0.5
+                          interval: 1
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.GBFS/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.GBFS/system_pricing_plans/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:system_pricing_plans:id:FNNO:60592292
+                    type: system_pricing_plans
+                    last_updated:
+                      type: Property
+                      value: 1609866247
+                    ttl:
+                      type: Property
+                      value: 0
+                    version:
+                      type: Property
+                      value: '3.0'
+                    data:
+                      type: Property
+                      value:
+                        plans:
+                        - plan_id: plan3
+                          name: Simple Rate
+                          currency: CAD
+                          price: 3
+                          is_taxable: true
+                          description: $3 unlock fee, $0.25 per kilometer and 0.50 per minute.
+                          per_km_pricing:
+                          - start: 0
+                            rate: 0.25
+                            interval: 1
+                          per_min_pricing:
+                          - start: 0
+                            rate: 0.5
+                            interval: 1
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.GBFS/master/context.jsonld
+components:
+  schemas:
+    system_pricing_plans:
+      $ref: https://smart-data-models.github.io/dataModel.GBFS/system_pricing_plans/model.yaml#/system_pricing_plans

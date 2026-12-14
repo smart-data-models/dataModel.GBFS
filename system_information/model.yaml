@@ -1,8 +1,8 @@
 system_information:
-  description: 'Details including system operator, system location, year implemented, URL, contact info, time zone. According to the Standard GBFS 2.2'
+  description: Details including system operator, system location, year implemented, URL, contact info, time zone. According to the Standard GBFS 2.2
   properties:
     data:
-      description: 'Response data in the form of name:value pairs.'
+      description: Response data in the form of name:value pairs.
       properties:
         email:
           description: Email address actively monitored by the operator's customer service department.
@@ -110,7 +110,7 @@ system_information:
             type: Property
       description: Unique identifier of the entity
       x-ngsi:
-        type: Property
+        type: Relationship
     last_updated:
       description: Last time the data in the feed was updated in POSIX time.
       minimum: 1450155600
@@ -131,16 +131,16 @@ system_information:
       x-ngsi:
         type: Property
     version:
-      description: 'GBFS version number to which the feed conforms, according to the versioning framework (added in v1.1).'
+      description: GBFS version number to which the feed conforms, according to the versioning framework (added in v1.1).
       enum:
         - 1.1-RC
-        - 1.1
-        - 2.0
+        - '1.1'
+        - '2.0'
         - 2.1-RC
         - 2.1-RC2
-        - 2.1
-        - 2.2
-        - 3.0
+        - '2.1'
+        - '2.2'
+        - '3.0'
       type: string
       x-ngsi:
         type: Property
@@ -153,7 +153,7 @@ system_information:
     - version
   type: object
   x-derived-from: https://github.com/NABSA/gbfs/blob/v2.2/gbfs.md
-  x-disclaimer: 'Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2022 Contributors to Smart Data Models Program'
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
   x-license-url: https://github.com/smart-data-models/dataModel.GBFS/blob/master/system_information/LICENSE.md
   x-model-schema: https://smart-data-models.github.io/dataModel.GBFS/system_information/schema.json
   x-model-tags: GBFS
