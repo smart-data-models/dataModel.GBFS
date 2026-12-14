@@ -9,7 +9,7 @@ Describes the vehicles that are available for rent (as of v2.1-RC2). According t
 Mapping of the Standard [GBFS 2.2](https://github.com/NABSA/gbfs/blob/v2.2/gbfs.md)
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.GBFS/free_bike_status/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.GBFS/free_bike_status/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.GBFS/blob/master/free_bike_status/doc/spec.md)
 

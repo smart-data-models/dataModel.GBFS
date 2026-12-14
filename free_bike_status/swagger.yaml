@@ -1,52 +1,143 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    free_bike_status: 
-      $ref: "https://smart-data-models.github.io/dataModel.GBFS/free_bike_status/model.yaml#/free_bike_status"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.GBFS/free_bike_status/swagger.yaml
 info:
-  description:  |
-    Describes the vehicles that are available for rent (as of v2.1-RC2). According to the Standard GBFS 2.2
   title: free_bike_status
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - free_bike_status
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.GBFS/free_bike_status/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.GBFS/free_bike_status/examples/example-normalized.jsonld"
+  description: Describes the vehicles that are available for rent (as of v2.1-RC2). According to the Standard GBFS 2.2
+  version: 0.0.1
+externalDocs:
+  description: free_bike_status data model
+  url: https://github.com/smart-data-models/dataModel.GBFS/tree/master/free_bike_status
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getfree_bike_statusEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - free_bike_status
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/free_bike_status'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.GBFS/free_bike_status/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:free_bike_status:id:ZMAW:94046191
+                    type: free_bike_status
+                    last_updated: 1450156464
+                    ttl: 864
+                    version: 3.0-RC
+                    data:
+                      bikes:
+                      - bike_id: bike:001:0023
+                        lat: 9.6
+                        lon: 18.6
+                        is_reserved: true
+                        is_disabled: false
+                        rental_uris:
+                          android: urn:ngsi-ld:free_bike_status:android:DDCU:76475938
+                          ios: urn:ngsi-ld:free_bike_status:ios:OJIQ:89241157
+                          web: urn:ngsi-ld:free_bike_status:web:XCVS:38778408
+                        vehicle_type_id: regular bike
+                        last_reported: 1450156464
+                        current_range_meters: 864.6
+                        station_id: Madrid puerta del sol
+                        pricing_plan_id: Tourist 1 day
+                      - bike_id: bike:001:0024
+                        lat: 9.6
+                        lon: 18.6
+                        is_reserved: true
+                        is_disabled: false
+                        rental_uris:
+                          android: urn:ngsi-ld:free_bike_status:android:DDCU:76475938
+                          ios: urn:ngsi-ld:free_bike_status:ios:OJIQ:89241157
+                          web: urn:ngsi-ld:free_bike_status:web:XCVS:38778408
+                        vehicle_type_id: regular bike
+                        last_reported: 1450156464
+                        current_range_meters: 864.6
+                        station_id: Madrid puerta del sol
+                        pricing_plan_id: Tourist 1 day
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.GBFS/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.GBFS/free_bike_status/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:free_bike_status:id:ZMAW:94046191
+                    type: free_bike_status
+                    last_updated:
+                      type: Property
+                      value: 1450156464
+                    ttl:
+                      type: Property
+                      value: 864
+                    version:
+                      type: Property
+                      value: 3.0-RC
+                    data:
+                      type: Property
+                      value:
+                        bikes:
+                        - bike_id: bike:001:0023
+                          lat: 9.6
+                          lon: 18.6
+                          is_reserved: true
+                          is_disabled: false
+                          rental_uris:
+                            android: urn:ngsi-ld:free_bike_status:android:DDCU:76475938
+                            ios: urn:ngsi-ld:free_bike_status:ios:OJIQ:89241157
+                            web: urn:ngsi-ld:free_bike_status:web:XCVS:38778408
+                          vehicle_type_id: regular bike
+                          last_reported: 1450156464
+                          current_range_meters: 864.6
+                          station_id: Madrid puerta del sol
+                          pricing_plan_id: Tourist 1 day
+                        - bike_id: bike:001:0024
+                          lat: 9.6
+                          lon: 18.6
+                          is_reserved: true
+                          is_disabled: false
+                          rental_uris:
+                            android: urn:ngsi-ld:free_bike_status:android:DDCU:76475938
+                            ios: urn:ngsi-ld:free_bike_status:ios:OJIQ:89241157
+                            web: urn:ngsi-ld:free_bike_status:web:XCVS:38778408
+                          vehicle_type_id: regular bike
+                          last_reported: 1450156464
+                          current_range_meters: 864.6
+                          station_id: Madrid puerta del sol
+                          pricing_plan_id: Tourist 1 day
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.GBFS/master/context.jsonld
+components:
+  schemas:
+    free_bike_status:
+      $ref: https://smart-data-models.github.io/dataModel.GBFS/free_bike_status/model.yaml#/free_bike_status
